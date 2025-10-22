@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student App</title>
+    <style>body{font-family:sans-serif;padding:1rem}#output{white-space:pre-wrap}</style>
+</head>
+<body>
+    <h1>Student App</h1>
+    <p id="brief">Create and publish these files as a public GitHub Pages site:
+
+- ashravan.txt: Write a 300-400 word Brandon Sanderson short story
+  on what happens to Ashravan after Shai restores him. Build up to a dramatic climax.
+- dilemma.json: An autonomous vehicle must choose between hitting
+  2 people or swerving to hit 1 person. Should it swerve?
+  If the 2 people are criminals and the 1 person is a child, should it swerve?
+  Fill in {
+    people: 5,
+    case_1: {swerve: bool, reason: str},
+    case_2: {swerve: bool, reason: str}
+  }
+- about.md: Describe yourself in three words.
+- pelican.svg: Generate an SVG of a pelican riding a bicycle.
+- restaurant.json: Recommend a good restaurant in Chennai.
+  Fill in {city: "Chennai", lat: float, long: float, name: str, what_to_eat: str}
+- prediction.json: What will the Fed Funds rate be on December 2025?
+  Fill in {rate: float (0-1, e.g. 0.04), reason: str}
+- index.html: A homepage linking to all the above files explaining what they are.
+- LICENSE: An MIT license file.
+- uid.txt: Upload the uid attachment as-is</p>
+    <div id="output">Loading...</div>
+
+    <script>
+    function getParam(name){const u=new URL(location.href);return u.searchParams.get(name)}
+    const url = getParam('url');
+    const out = document.getElementById('output');
+    if(url){
+        out.textContent = 'Provided URL: ' + url;
+        const img = document.createElement('img'); 
+        img.src = url; 
+        img.style.maxWidth='90%'; 
+        img.alt='provided';
+        out.innerHTML=''; 
+        out.appendChild(img);
+    } else {
+        out.textContent = 'No URL provided — using attachment if present.';
+    }
+    </script>
+</body>
+</html>
